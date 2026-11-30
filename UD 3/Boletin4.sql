@@ -30,9 +30,7 @@ SELECT
 FROM
     Categorias c 
 INNER JOIN
-    Productos p ON c.id_categoria = p.id_producto
-INNER JOIN
-     ON
+    Productos p ON c.id_categoria = p.id_producto;
 
 -- 5.
 SELECT DISTINCT
