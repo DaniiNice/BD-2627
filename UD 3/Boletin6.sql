@@ -21,7 +21,7 @@ SELECT Nombre_Prod, Categoria
 FROM Productos
 WHERE ID_Producto NOT IN (
     SELECT ID_Producto
-    FROM Pedidos pe
+    FROM Pedidos
 );
 
 -- 4.
