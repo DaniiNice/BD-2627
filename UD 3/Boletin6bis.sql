@@ -56,12 +56,50 @@ INNER JOIN Pedidos pe ON c.ID_Cliente = pe.ID_Cliente
 INNER JOIN Productos p ON pe.ID_Producto = p.ID_Producto
 GROUP BY c.Pais;
 
+-- 7.
+SELECT Nombre
+FROM Clientes
+WHERE ID_Cliente IN (
+    SELECT ID_Cliente
+    FROM Pedidos
+    GROUP BY ID_Cliente
+    HAVING COUNT(DISTINCT ID_Producto) > 2
+);
+
+-- 8 A.
+SELECT Nombre_Prod
+FROM Productos
+WHERE Precio > (
+    SELECT MIN(Precio)
+    FROM Productos
+    WHERE Categoria = 'Tecnología'
+);
+
+-- 8 B.
+SELECT Nombre_Prod
+FROM Productos
+WHERE Precio > (
+    SELECT MAX(Precio)
+    FROM Productos
+    WHERE Categoria = 'Tecnología'
+);
+
 -- 9.
 SELECT ID_Pedido, Fecha_Pedido 
 FROM Pedidos
-WHERE (
-    SELECT 1
+WHERE ID_Cliente IN (
+    SELECT ID_Cliente
     FROM Clientes
     WHERE Pais = 'Francia'
 )
-ORDER BY Fecha_Pedido DESC;
+ORDER BY Fecha_Pedido DESC
+LIMIT 1;
+
+-- 10.
+SELECT Categoria
+FROM Productos
+GROUP BY Categoria
+HAVING AVG(Precio) > (
+    SELECT AVG(Precio)
+    FROM Productos
+);
